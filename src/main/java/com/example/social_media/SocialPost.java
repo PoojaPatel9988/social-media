@@ -18,5 +18,6 @@ public class SocialPost {
 	private int postRating;
 
 	@ManyToOne
+	@JoinColumn(name = "SUser_Id")
 	private SocialUser socialUser;
 }

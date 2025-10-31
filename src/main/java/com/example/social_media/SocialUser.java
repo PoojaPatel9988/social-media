@@ -22,8 +22,12 @@ public class SocialUser{
 	
 //OneToOne relation user to profile	
 	@OneToOne
+	@JoinColumn(name = "SProfile_ID")
 	private SocialProfile socialProfile;
 	
 	@OneToMany(mappedBy = "socialUser")
 	private List<SocialPost> socialPost;
+	
+	@ManyToMany(mappedBy = "users")
+	private List<SocialGroup> groups;
 }
